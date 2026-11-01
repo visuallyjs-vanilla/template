@@ -17,3 +17,11 @@ surface.model.load({
     url:"/dataset.json"
 })
 
+
+const zoomDisplay = document.createElement('div')
+zoomDisplay.className = 'vjs-demo-zoom'
+palette.prepend(zoomDisplay)
+const updateZoom = () => { zoomDisplay.textContent = `Zoom:${surface.getZoom().toFixed(2)}` }
+surface.bind('zoom', updateZoom)
+surface.model.bind('dataLoadEnd', updateZoom)
+updateZoom()
